@@ -14,7 +14,7 @@ The site is built around a real problem in how I learn: my financial accounting 
 | [Inventory Cost Flow](inventory.html) | Seeing + practice | Squares show which units' costs go to cost of goods sold vs. ending inventory under FIFO, LIFO, weighted average, and specific identification, with all four compared side by side. Then you calculate them yourself. |
 | [Bank Rec Builder](bank-rec.html) | Seeing + practice | Sort each item to the bank side or book side, watch the two adjusted balances meet, pick which items need journal entries, and record them. |
 
-Each tool has hints, a "show answer" button, and a practice log on the home page. The log is saved on your device and tracks first-try accuracy day by day.
+Each tool has step-by-step hints (added after classmate testing, see below), a "show answer" button, and a practice log on the home page. The log is saved on your device and tracks first-try accuracy day by day.
 
 ## Who made what
 **I decided:**
@@ -33,6 +33,16 @@ Each tool has hints, a "show answer" button, and a practice log on the home page
   - **Clicking through:** the tools were tested with right and wrong answers, on desktop and phone sizes.
 
 **I checked it by:** [TO FILL IN: how I checked the tools against my ACCT 260 notes and textbook, and anything I had Claude fix.]
+
+## Classmate test and what I changed
+**Tested by:** Chris Choy. Chris said it was very interactive and showed the right and wrong answers for the work, and suggested a more interactive "hint" option that would help suggest how to complete the problems.
+
+**What I changed:** each problem's single hint became **step-by-step hints** that go one step further each time, so you can stop as soon as you see what to do:
+- **Journal Entry Drill, entries:** what to think about → which accounts are used (with a button that puts them in the form) → debit or credit for each, and why → how to get each amount.
+- **Journal Entry Drill, multiple choice:** each hint crosses off a wrong answer and explains why it's wrong.
+- **Journal Entry Drill, calculations:** what to think about → the first step → the full setup, with the answers left as "?".
+- **Inventory Cost Flow practice:** the method's rule → a "Units sold" column added to the problem's table → the setup with the answers left as "?".
+- **Bank Rec Builder:** a Hint button on every item that asks the guiding question (who already knows about this?), plus two-step hints for each journal entry.
 
 ## Notes on accuracy
 - Inventory entries assume a **perpetual** system, like most Principles of Accounting courses.
