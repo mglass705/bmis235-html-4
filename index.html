@@ -3,105 +3,102 @@
   Author: Matthew Glass
   GU username: mglass2
   Course: BMIS 235 - HTML-4 (Final, Path 2: Full build)
-  Started as my HTML-3 site. See README.md for what changed in HTML-4
-  and which parts I made vs. which parts AI (Claude Code) made.
+  Site: ACCT 261 Study Lab
+  The problem statement at the top and the "Did it work?" section at the
+  bottom are Matthew's own words, written without AI. The tools and page
+  layout were built by Claude Code (AI) at Matthew's direction.
 -->
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="author" content="Matthew Glass">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Behind the Sound | Home</title>
+  <meta name="description" content="ACCT 261 Study Lab: practice tools for journal entries, inventory costing, and bank reconciliations (Chapters 5 to 8).">
+  <title>ACCT 261 Study Lab | Matthew Glass</title>
   <link rel="stylesheet" href="styles.css">
+  <script src="js/common.js" defer></script>
+  <script src="js/home.js" defer></script>
 </head>
-<body>
-  <header class="site-header">
-    <div class="site-id"><span class="light-dot"></span> AFTER HOURS / AN UNDERGROUND PRODUCER ARCHIVE</div>
-    <nav aria-label="Producer navigation">
-      <a href="index.html"><img src="img/home.png" alt="Home" width="165" height="54"></a>
-      <a href="ginseng.html"><img src="img/ginseng.png" alt="Ginseng" width="165" height="54"></a>
-      <a href="misogi.html"><img src="img/misogi.png" alt="MISOGI" width="165" height="54"></a>
-      <a href="skai.html"><img src="img/skai.png" alt="Skai" width="165" height="54"></a>
-      <a href="cxo.html"><img src="img/cxo.png" alt="CXO" width="165" height="54"></a>
-      <a href="art-dealer.html"><img src="img/art-dealer.png" alt="Art Dealer" width="165" height="54"></a>
-      <a href="lab.html"><img src="img/lab.png" alt="Fix-It Lab" width="165" height="54"></a>
-    </nav>
-  </header>
+<body class="home">
+  <main class="wrap">
 
-  <main>
-    <p class="eyebrow">AN INTERNET ARCHIVE / FIVE PRODUCERS / NO PARTICULAR ORDER</p>
-    <h1>BEHIND<br>THE SOUND.</h1>
-    <p class="lead">An appreciation of five underground rap producers whose work deserves to be heard for more than the name on the track. No ranking. Just five artists I wanted to put in one place.</p>
-    <p class="small">Explore their pages below, or use the navigation buttons above.</p>
-    <a class="lab-callout" href="lab.html">
-      <span class="label">NEW FOR HTML-4 / LEARNING TOOL</span>
-      <strong>Fix the broken website</strong>
-      <span>Three real bugs from building this site: a missing image, a jump link that goes nowhere, and a page that lost its styles. Fix one line of code at a time and see why it works.</span>
-      <span class="small">Open the Fix-It Lab &#8599;</span>
-    </a>
-    <hr class="rule">
-    <h2>The five</h2>
-    <div class="producer-grid">
-      <a class="producer-card" href="ginseng.html"><span class="label">PRODUCER PROFILE</span><strong>Ginseng</strong><span class="small">Open profile ↗</span></a>
-      <a class="producer-card" href="misogi.html"><span class="label">PRODUCER PROFILE</span><strong>MISOGI</strong><span class="small">Open profile ↗</span></a>
-      <a class="producer-card" href="skai.html"><span class="label">PRODUCER PROFILE</span><strong>Skai</strong><span class="small">Open profile ↗</span></a>
-      <a class="producer-card" href="cxo.html"><span class="label">PRODUCER PROFILE</span><strong>CXO</strong><span class="small">Open profile ↗</span></a>
-      <a class="producer-card" href="art-dealer.html"><span class="label">PRODUCER PROFILE</span><strong>Art Dealer</strong><span class="small">Open profile ↗</span></a>
-    </div>
-    <h2>Explore the frequencies</h2>
-  <div class="showcase">
-    <!-- HTML: five clickable buttons and a details panel -->
-    <div class="showcase-inner">
-      <div class="showcase-label">INTERACTIVE / SELECT A FREQUENCY</div>
-      <div class="showcase-options" aria-label="Choose a producer">
-        <button type="button" data-producer="Ginseng" data-page="ginseng.html">Ginseng</button>
-        <button type="button" data-producer="MISOGI" data-page="misogi.html">MISOGI</button>
-        <button type="button" data-producer="Skai" data-page="skai.html">Skai</button>
-        <button type="button" data-producer="CXO" data-page="cxo.html">CXO</button>
-        <button type="button" data-producer="Art Dealer" data-page="art-dealer.html">Art Dealer</button>
-      </div>
-      <div class="showcase-output" aria-live="polite">
-        <span class="showcase-sub">NOW HIGHLIGHTING</span>
-        <strong class="showcase-name">Choose a producer</strong>
-        <a class="showcase-link" href="ginseng.html" hidden>Read producer profile ↗</a>
-      </div>
-    </div>
-    <!-- CSS: scoped to .showcase, so it won't affect other parts of the site -->
-    <style>
-      .showcase { margin: 42px 0; max-width: 100%; }
-      .showcase .showcase-inner { padding: clamp(15px, 3vw, 30px); border: 1px solid #a77990; background: radial-gradient(circle at 80% 0%, #804a67, transparent 45%), #2a202a; min-height: 270px; }
-      .showcase .showcase-label, .showcase .showcase-sub { font: 700 11px/1.4 monospace; letter-spacing: .14em; color: #e7b3cc; }
-      .showcase .showcase-options { display: flex; flex-wrap: wrap; gap: 9px; margin: 18px 0 25px; }
-      .showcase .showcase-options button { font: 700 15px 'Arial Narrow', Arial, sans-serif; background: #aeaeae; color: #38232f; border: 1px solid #171317; padding: 10px 14px; cursor: pointer; border-radius: 0; }
-      .showcase .showcase-options button:hover, .showcase .showcase-options button[aria-pressed="true"] { color: #171317; background: #f7abca; }
-      .showcase .showcase-output { display: grid; gap: 8px; border-top: 1px solid #855c73; padding-top: 16px; }
-      .showcase .showcase-name { font-size: clamp(25px, 4vw, 42px); color: #f7abca; line-height: 1; }
-      .showcase .showcase-link { color: #f4d8e5; width: fit-content; font-size: 14px; }
-      .showcase .showcase-link[hidden] { display: none; }
-    </style>
-    <!-- JavaScript: change the highlighted producer on click -->
-    <script>
-      (function () {
-        const box = document.querySelector('.showcase');
-        const buttons = box.querySelectorAll('[data-producer]');
-        const name = box.querySelector('.showcase-name');
-        const link = box.querySelector('.showcase-link');
-        buttons.forEach((button) => {
-          button.addEventListener('click', () => {
-            buttons.forEach((other) => other.setAttribute('aria-pressed', 'false'));
-            button.setAttribute('aria-pressed', 'true');
-            name.textContent = button.dataset.producer;
-            link.href = button.dataset.page;
-            link.hidden = false;
-          });
-        });
-      })();
-    </script>
-  </div>
+    <!-- THE PROBLEM: Matthew's three lines, word for word, written without AI. Don't edit. -->
+    <section class="problem" aria-labelledby="problem-title">
+      <h1 id="problem-title">The problem</h1>
+      <dl class="problem-lines">
+        <div>
+          <dt>The problem:</dt>
+          <dd>In my financial accounting class, I struggle to differentiate between similar accounting procedures across Chapters 5–8, especially when determining which accounts to debit and credit, calculating inventory costs, and completing bank reconciliations.</dd>
+        </div>
+        <div>
+          <dt>How I know it's real:</dt>
+          <dd>I spend too much time referring back to my notes and reviewing examples because I have trouble remembering which accounting method or journal entry applies to each scenario.</dd>
+        </div>
+        <div>
+          <dt>What "fixed" looks like:</dt>
+          <dd>An interactive study tool that generates practice problems, provides immediate feedback, and helps me independently solve accounting problems with greater accuracy and confidence before exams.</dd>
+        </div>
+      </dl>
+    </section>
 
-    <p class="small">For more music, visit <a href="https://soundcloud.com/">SoundCloud</a>. Questions or suggestions? <a href="mailto:mglass2@zagmail.gonzaga.edu">Email me</a>.</p>
+    <!-- MY TOOLS: one tool for each trouble spot named in the problem above. -->
+    <section class="tools" aria-labelledby="tools-title">
+      <h2 id="tools-title">My tools</h2>
+      <p class="lead">ACCT 261 Study Lab: three tools, one for each part of the problem above. Each one makes new practice problems every time and gives feedback right away, with the reason behind every answer.</p>
+      <div class="tool-grid">
+        <a class="tool-card" href="entries.html">
+          <span class="tool-kind">Practice</span>
+          <strong>Journal Entry Drill</strong>
+          <span class="tool-why"><span class="why-label">Why it should help:</span> it mixes Chapter 5–8 scenarios like an exam does and hides the chapter, so I have to decide which entry fits instead of looking it up, then it tells me why each debit and credit is right or wrong.</span>
+          <span class="tool-go">Open the drill &rarr;</span>
+        </a>
+        <a class="tool-card" href="inventory.html">
+          <span class="tool-kind">Seeing + practice</span>
+          <strong>Inventory Cost Flow</strong>
+          <span class="tool-why"><span class="why-label">Why it should help:</span> it shows exactly which units go to cost of goods sold under FIFO, LIFO, weighted average, and specific identification, then has me calculate them myself.</span>
+          <span class="tool-go">Open the tool &rarr;</span>
+        </a>
+        <a class="tool-card" href="bank-rec.html">
+          <span class="tool-kind">Seeing + practice</span>
+          <strong>Bank Rec Builder</strong>
+          <span class="tool-why"><span class="why-label">Why it should help:</span> I sort each item to the bank side or the book side and watch the two balances meet, then record only the entries the company actually needs.</span>
+          <span class="tool-go">Open the tool &rarr;</span>
+        </a>
+      </div>
+
+      <div class="panel log-panel">
+        <h3>My practice log</h3>
+        <p class="muted small">Saved in this browser on this device only. "First try" means the answer was right the first time I checked it.</p>
+        <div id="log"></div>
+        <p class="actions"><button type="button" class="btn ghost small" id="log-copy" hidden>Copy my log</button> <button type="button" class="btn ghost small" id="log-clear" hidden>Clear my log</button></p>
+        <p id="log-note" class="muted small" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <!-- DID IT WORK?: Matthew's own words. Fill in after studying with the tools and the classmate test. -->
+    <section class="did-it-work" aria-labelledby="work-title">
+      <h2 id="work-title">Did it work?</h2>
+      <dl class="work-lines">
+        <div>
+          <dt>How I used it:</dt>
+          <dd class="todo">[TO FILL IN by Matthew, in his own words, after studying with the tools]</dd>
+        </div>
+        <div>
+          <dt>Did it fix the problem? How do I know:</dt>
+          <dd class="todo">[TO FILL IN by Matthew, in his own words]</dd>
+        </div>
+        <div>
+          <dt>Tested by (classmate's first name), and what I changed:</dt>
+          <dd class="todo">[TO FILL IN by Matthew after the classmate test]</dd>
+        </div>
+        <div>
+          <dt>What I decided vs what AI built:</dt>
+          <dd class="todo">[TO FILL IN by Matthew, in his own words]</dd>
+        </div>
+      </dl>
+    </section>
   </main>
 
-  <footer>Built by Matthew Glass (mglass2) &middot; BMIS 235 HTML-4 &middot; <a href="lab.html">Try the Fix-It Lab</a> <span>NO RANKING / JUST FAVORITES</span></footer>
+  <footer class="site-foot"><div class="wrap">Matthew Glass (mglass2) &middot; BMIS 235 HTML-4 &middot; ACCT 261 Study Lab. The problem statement and "Did it work?" are my own words. The tools were built with Claude Code (AI).</div></footer>
 </body>
 </html>
