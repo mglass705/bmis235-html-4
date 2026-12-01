@@ -32,7 +32,13 @@ Each tool has step-by-step hints (added after classmate testing, see below), a "
   - **Bank Rec Builder:** 500 generated reconciliations all balance.
   - **Clicking through:** the tools were tested with right and wrong answers, on desktop and phone sizes.
 
-**I checked it by:** [TO FILL IN: how I checked the tools against my ACCT 260 notes and textbook, and anything I had Claude fix.]
+**I checked it by:**
+- **My class material:** I compared the tools against my ACCT 260 class material on the three points where a class could differ from the tools, and all three matched, so nothing needed fixing:
+  - bank service charges are recorded as Bank Service Charge Expense;
+  - paying a supplier within the discount period credits the discount to Inventory;
+  - FIFO, LIFO, and weighted average are worked periodically (at the end of the period).
+- **The live site:** I clicked through every page and button on the live site.
+- **Classmate test:** Chris Choy tested the tools, and I had the hints changed based on his feedback (see below).
 
 ## Classmate test and what I changed
 **Tested by:** Chris Choy. Chris said it was very interactive and showed the right and wrong answers for the work, and suggested a more interactive "hint" option that would help suggest how to complete the problems.
@@ -46,8 +52,8 @@ Each tool has step-by-step hints (added after classmate testing, see below), a "
 
 ## Notes on accuracy
 - Inventory entries assume a **perpetual** system, like most Principles of Accounting courses.
-- The Inventory Cost Flow math uses the **periodic** approach, which is how these methods are usually first taught. If a class works them perpetually, LIFO and weighted average can come out differently.
-- Bank service charges are recorded to "Bank Service Charge Expense." Some classes call this Office Expense or Miscellaneous Expense.
+- The Inventory Cost Flow math uses the **periodic** approach (end of period), which matches my class. If a class works them perpetually, LIFO and weighted average can come out differently.
+- Bank service charges are recorded to "Bank Service Charge Expense," which matches my class. (Some classes call this Office Expense or Miscellaneous Expense.)
 - Practice problems are original, written to match the topics in my class. They aren't copied from a textbook.
 
 ## Files
