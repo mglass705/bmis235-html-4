@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<!--
+  Author: Matthew Glass
+  GU username: mglass2
+  Course: BMIS 235 - HTML-4 (Final, Path 2: Full build)
+  Page: Journal Entry Drill (Tool 1). Mixed Chapter 5-8 practice with instant feedback.
+  Built by Claude Code (AI) at Matthew's direction; Matthew checks it against his ACCT 261 material.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="author" content="Matthew Glass">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Mixed journal entry practice for ACCT 261 Chapters 5 to 8 with instant feedback.">
+  <title>Journal Entry Drill | ACCT 261 Study Lab</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="js/common.js" defer></script>
+  <script src="js/entry-builder.js" defer></script>
+  <script src="js/inventory-math.js" defer></script>
+  <script src="js/entries.js" defer></script>
+</head>
+<body>
+  <header class="site-head">
+    <div class="wrap">
+      <a class="brand" href="index.html">ACCT 261 Study Lab</a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="index.html">Home</a>
+        <a href="entries.html" aria-current="page">Journal Entry Drill</a>
+        <a href="inventory.html">Inventory Cost Flow</a>
+        <a href="bank-rec.html">Bank Rec Builder</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <p class="kicker">Tool 1 &middot; Practice &middot; Chapters 5&ndash;8</p>
+    <h1>Journal Entry Drill</h1>
+    <p class="lead">Problems from Chapters 5 to 8, mixed together the way an exam mixes them. Every problem has new numbers. Build the entry, check it, and see why each line is right or wrong.</p>
+
+    <noscript><p class="feedback is-bad">This tool needs JavaScript turned on.</p></noscript>
+
+    <fieldset class="modes">
+      <legend>What to practice</legend>
+      <label><input type="radio" name="mode" value="mixed" checked> Mixed, like the exam <span class="muted">(chapter hidden)</span></label>
+      <label><input type="radio" name="mode" value="ch5"> Ch 5: cash and bank recs</label>
+      <label><input type="radio" name="mode" value="ch6"> Ch 6: merchandising</label>
+      <label><input type="radio" name="mode" value="ch7"> Ch 7: inventory costing</label>
+      <label><input type="radio" name="mode" value="ch8"> Ch 8: receivables</label>
+      <label><input type="radio" name="mode" value="weak"> My weak spots</label>
+    </fieldset>
+    <p id="mode-note" class="muted small" aria-live="polite"></p>
+
+    <section class="panel question" aria-labelledby="q-num">
+      <p class="q-meta"><span id="q-num" class="q-num">Problem 1</span> <span id="q-chip" class="chip">Chapter hidden until you answer</span></p>
+      <div id="q-prompt" class="q-prompt" tabindex="-1"></div>
+      <form id="q-form" novalidate>
+        <div id="q-answer"></div>
+        <div class="actions">
+          <button type="submit" class="btn">Check</button>
+          <button type="button" class="btn ghost" id="q-hint">Hint</button>
+          <button type="button" class="btn ghost" id="q-show">Show answer</button>
+          <button type="button" class="btn ghost" id="q-next">Next problem &rarr;</button>
+        </div>
+        <p id="q-hint-box" class="hint" hidden></p>
+        <div id="q-feedback" class="feedback" role="status" aria-live="polite"></div>
+        <div id="q-explain" class="explain" hidden></div>
+      </form>
+    </section>
+    <p id="q-score" class="score" aria-live="polite"></p>
+
+    <details class="panel help">
+      <summary>How debits and credits work (quick reference)</summary>
+      <table class="data-table">
+        <thead><tr><th scope="col">Account type</th><th scope="col">Goes up with a</th><th scope="col">Examples here</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Asset</th><td>Debit</td><td>Cash, Accounts Receivable, Inventory, Notes Receivable, Interest Receivable</td></tr>
+          <tr><th scope="row">Contra-asset</th><td>Credit</td><td>Allowance for Doubtful Accounts</td></tr>
+          <tr><th scope="row">Liability</th><td>Credit</td><td>Accounts Payable</td></tr>
+          <tr><th scope="row">Revenue</th><td>Credit</td><td>Sales Revenue, Interest Revenue</td></tr>
+          <tr><th scope="row">Contra-revenue</th><td>Debit</td><td>Sales Returns and Allowances, Sales Discounts</td></tr>
+          <tr><th scope="row">Expense</th><td>Debit</td><td>Cost of Goods Sold, Bad Debt Expense, Delivery Expense, Bank Service Charge Expense</td></tr>
+        </tbody>
+      </table>
+      <p class="small muted">This drill uses a perpetual inventory system and account names from a typical Principles of Accounting course. If your class uses a different name for an account (for example, Office Expense for bank service charges), use your class's name on the exam.</p>
+    </details>
+  </main>
+
+  <footer class="site-foot"><div class="wrap">Matthew Glass (mglass2) &middot; BMIS 235 HTML-4 &middot; ACCT 261 Study Lab &middot; Built with Claude Code (AI) at my direction.</div></footer>
+</body>
+</html>
