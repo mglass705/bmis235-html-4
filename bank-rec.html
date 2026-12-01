@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<!--
+  Author: Matthew Glass
+  GU username: mglass2
+  Course: BMIS 235 - HTML-4 (Final, Path 2: Full build)
+  Page: Bank Rec Builder (Tool 3). Sort reconciling items, watch the balances meet, record book-side entries.
+  Built by Claude Code (AI) at Matthew's direction; Matthew checks it against his ACCT 261 material.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="author" content="Matthew Glass">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Build a bank reconciliation step by step and record the book-side journal entries.">
+  <title>Bank Rec Builder | ACCT 261 Study Lab</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="js/common.js" defer></script>
+  <script src="js/entry-builder.js" defer></script>
+  <script src="js/bank-rec.js" defer></script>
+</head>
+<body>
+  <header class="site-head">
+    <div class="wrap">
+      <a class="brand" href="index.html">ACCT 261 Study Lab</a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="index.html">Home</a>
+        <a href="entries.html">Journal Entry Drill</a>
+        <a href="inventory.html">Inventory Cost Flow</a>
+        <a href="bank-rec.html" aria-current="page">Bank Rec Builder</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <p class="kicker">Tool 3 &middot; Seeing + practice &middot; Chapter 5</p>
+    <h1>Bank Rec Builder</h1>
+    <p class="lead">Sort each item to the bank side or the book side, watch the two balances meet, then record only the entries the company needs.</p>
+
+    <noscript><p class="feedback is-bad">This tool needs JavaScript turned on.</p></noscript>
+
+    <details class="panel help">
+      <summary>Stuck? The one rule to remember</summary>
+      <p><strong>Adjust the side that doesn't know about the item yet.</strong></p>
+      <ul>
+        <li><strong>Bank side:</strong> things the company recorded but the bank hasn't processed yet: deposits in transit (add) and outstanding checks (subtract).</li>
+        <li><strong>Book side:</strong> things the bank did that the company only learns about from the statement: NSF checks and service charges (subtract), interest earned (add).</li>
+        <li>Only <strong>book-side</strong> items get journal entries.</li>
+      </ul>
+    </details>
+
+    <section class="panel" aria-labelledby="step1-title">
+      <h2 id="step1-title" tabindex="-1">Step 1 &middot; Sort the items</h2>
+      <p id="br-start" class="br-start"></p>
+      <form id="br-form" novalidate>
+        <ol id="br-items" class="br-items"></ol>
+        <div class="actions">
+          <button type="submit" class="btn">Check my reconciliation</button>
+          <button type="button" class="btn ghost" id="br-show">Show answer</button>
+          <button type="button" class="btn ghost" id="br-new">New reconciliation &rarr;</button>
+        </div>
+        <div id="br-feedback" class="feedback" role="status" aria-live="polite"></div>
+      </form>
+      <div class="br-recon">
+        <div class="br-col" id="br-bank"></div>
+        <div class="br-col" id="br-book"></div>
+      </div>
+      <div class="br-meter" id="br-meter" aria-live="polite"></div>
+      <p id="br-score" class="score" aria-live="polite"></p>
+    </section>
+
+    <section class="panel" id="step2" aria-labelledby="step2-title" hidden>
+      <h2 id="step2-title">Step 2 &middot; Which items need a journal entry?</h2>
+      <form id="br-form2" novalidate>
+        <fieldset class="plain"><legend>Check every item the company has to record in its books.</legend>
+          <ul id="br-entry-picks" class="pick-list"></ul>
+        </fieldset>
+        <div class="actions"><button type="submit" class="btn">Check</button></div>
+        <div id="br-feedback2" class="feedback" role="status" aria-live="polite"></div>
+      </form>
+    </section>
+
+    <section class="panel" id="step3" aria-labelledby="step3-title" hidden>
+      <h2 id="step3-title">Step 3 &middot; Record the entries</h2>
+      <p>Record the journal entry for each book-side item.</p>
+      <div id="br-entries"></div>
+      <div id="br-done" class="feedback is-good" role="status" hidden></div>
+    </section>
+  </main>
+
+  <footer class="site-foot"><div class="wrap">Matthew Glass (mglass2) &middot; BMIS 235 HTML-4 &middot; ACCT 261 Study Lab &middot; Built with Claude Code (AI) at my direction.</div></footer>
+</body>
+</html>
