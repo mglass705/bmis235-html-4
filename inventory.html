@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<!--
+  Author: Matthew Glass
+  GU username: mglass2
+  Course: BMIS 235 - HTML-4 (Final, Path 2: Full build)
+  Page: Inventory Cost Flow (Tool 2). See and practice FIFO, LIFO, weighted average, specific identification.
+  Built by Claude Code (AI) at Matthew's direction; Matthew checks it against his ACCT 261 material.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="author" content="Matthew Glass">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="See and practice FIFO, LIFO, weighted average, and specific identification inventory costing.">
+  <title>Inventory Cost Flow | ACCT 261 Study Lab</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="js/common.js" defer></script>
+  <script src="js/inventory-math.js" defer></script>
+  <script src="js/inventory.js" defer></script>
+</head>
+<body>
+  <header class="site-head">
+    <div class="wrap">
+      <a class="brand" href="index.html">ACCT 261 Study Lab</a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="index.html">Home</a>
+        <a href="entries.html">Journal Entry Drill</a>
+        <a href="inventory.html" aria-current="page">Inventory Cost Flow</a>
+        <a href="bank-rec.html">Bank Rec Builder</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <p class="kicker">Tool 2 &middot; Seeing + practice &middot; Chapter 7</p>
+    <h1>Inventory Cost Flow</h1>
+    <p class="lead">Same units, four methods, different answers. See which units' costs go to cost of goods sold and which stay in ending inventory, then work them out yourself.</p>
+
+    <noscript><p class="feedback is-bad">This tool needs JavaScript turned on.</p></noscript>
+
+    <section class="panel" aria-labelledby="see-title">
+      <h2 id="see-title" tabindex="-1">1 &middot; See it</h2>
+      <div class="controls">
+        <fieldset class="seg">
+          <legend>Unit costs are</legend>
+          <label><input type="radio" name="trend" value="rising" checked> Rising</label>
+          <label><input type="radio" name="trend" value="falling"> Falling</label>
+        </fieldset>
+        <fieldset class="seg">
+          <legend>Method</legend>
+          <label><input type="radio" name="method" value="fifo" checked> FIFO</label>
+          <label><input type="radio" name="method" value="lifo"> LIFO</label>
+          <label><input type="radio" name="method" value="avg"> Weighted average</label>
+          <label><input type="radio" name="method" value="spec"> Specific ID</label>
+        </fieldset>
+        <button type="button" class="btn ghost" id="see-new">New numbers</button>
+      </div>
+      <div id="see-data"></div>
+      <div id="see-visual" class="layers"></div>
+      <div id="see-math" class="math"></div>
+      <h3>All four methods side by side</h3>
+      <div id="see-compare"></div>
+      <p id="see-insight" class="insight"></p>
+    </section>
+
+    <section class="panel" aria-labelledby="try-title">
+      <h2 id="try-title" tabindex="-1">2 &middot; Practice it</h2>
+      <div id="try-data"></div>
+      <form id="try-form" novalidate>
+        <p id="try-ask"></p>
+        <div class="calc-row"><label for="try-cogs">Cost of goods sold</label><span class="calc-field"><span class="unit" aria-hidden="true">$</span><input id="try-cogs" type="text" inputmode="decimal" autocomplete="off"></span></div>
+        <div class="calc-row"><label for="try-ei">Ending inventory</label><span class="calc-field"><span class="unit" aria-hidden="true">$</span><input id="try-ei" type="text" inputmode="decimal" autocomplete="off"></span></div>
+        <div class="actions">
+          <button type="submit" class="btn">Check</button>
+          <button type="button" class="btn ghost" id="try-hint">Hint</button>
+          <button type="button" class="btn ghost" id="try-show">Show answer</button>
+          <button type="button" class="btn ghost" id="try-new">New problem &rarr;</button>
+        </div>
+        <p id="try-hint-box" class="hint" hidden></p>
+        <div id="try-feedback" class="feedback" role="status" aria-live="polite"></div>
+        <div id="try-explain" class="explain" hidden></div>
+      </form>
+      <p id="try-score" class="score" aria-live="polite"></p>
+    </section>
+
+    <details class="panel help">
+      <summary>The four methods in one sentence each</summary>
+      <ul>
+        <li><strong>FIFO</strong> (first in, first out): the oldest costs go to cost of goods sold; the newest stay in ending inventory.</li>
+        <li><strong>LIFO</strong> (last in, first out): the newest costs go to cost of goods sold; the oldest stay in ending inventory.</li>
+        <li><strong>Weighted average:</strong> average cost per unit = cost of goods available &divide; units available, used for both sold and unsold units.</li>
+        <li><strong>Specific identification:</strong> each unit sold is charged at what that exact unit cost.</li>
+      </ul>
+      <p class="small muted">This tool uses the periodic approach (work out cost flows once, at the end of the period), which is how most textbooks first teach these methods. If your class works these problems perpetually (after each sale), FIFO and specific identification come out the same, but LIFO and weighted average can differ.</p>
+    </details>
+  </main>
+
+  <footer class="site-foot"><div class="wrap">Matthew Glass (mglass2) &middot; BMIS 235 HTML-4 &middot; ACCT 261 Study Lab &middot; Built with Claude Code (AI) at my direction.</div></footer>
+</body>
+</html>
