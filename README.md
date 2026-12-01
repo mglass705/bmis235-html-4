@@ -1,11 +1,11 @@
-# HTML-4: ACCT 261 Study Lab
+# HTML-4: ACCT 260 Study Lab
 **By:** Matthew Glass (mglass2)
 **Live site:** https://bmis235-html-4.mglass2.workers.dev
 
 ## My path
 Path 2 · Full build: Claude Code connected to this GitHub repo, deployed through Cloudflare Workers (every push to `main` updates the live site).
 
-The site is built around a real problem in how I learn: my financial accounting class (ACCT 261). My three-line problem statement is at the top of the [home page](index.html), word for word, written without AI. The "Did it work?" section at the bottom of the home page is also my own words.
+The site is built around a real problem in how I learn: my financial accounting class (ACCT 260). My three-line problem statement is at the top of the [home page](index.html), word for word, written without AI. The "Did it work?" section at the bottom of the home page is also my own words.
 
 ## My tools
 | Tool | Kind | What it does |
@@ -18,7 +18,7 @@ Each tool has hints, a "show answer" button, and a practice log on the home page
 
 ## Who made what
 **I decided:**
-- The problem: my ACCT 261 class, Chapters 5 to 8. I wrote the three-line problem statement myself, without AI.
+- The problem: my ACCT 260 class, Chapters 5 to 8. I wrote the three-line problem statement myself, without AI.
 - The kinds of tools: seeing and practice.
 - That the tools should match my class's chapters and topics. I gave Claude my class's chapter list.
 
@@ -32,7 +32,7 @@ Each tool has hints, a "show answer" button, and a practice log on the home page
   - **Bank Rec Builder:** 500 generated reconciliations all balance.
   - **Clicking through:** the tools were tested with right and wrong answers, on desktop and phone sizes.
 
-**I checked it by:** [TO FILL IN: how I checked the tools against my ACCT 261 notes and textbook, and anything I had Claude fix.]
+**I checked it by:** [TO FILL IN: how I checked the tools against my ACCT 260 notes and textbook, and anything I had Claude fix.]
 
 ## Notes on accuracy
 - Inventory entries assume a **perpetual** system, like most Principles of Accounting courses.

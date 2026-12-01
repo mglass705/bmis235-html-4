@@ -13,7 +13,7 @@
 
   function summary(d) {
     var days = Object.keys(d.days || {}).sort();
-    var lines = ['ACCT 261 Study Lab practice log (first-try accuracy)'];
+    var lines = ['ACCT 260 Study Lab practice log (first-try accuracy)'];
     days.forEach(function (day) {
       var parts = Object.keys(d.days[day]).map(function (tool) {
         var x = d.days[day][tool];

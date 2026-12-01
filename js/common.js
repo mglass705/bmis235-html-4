@@ -1,5 +1,5 @@
 /*
-  common.js: shared helpers for every page of the ACCT 261 Study Lab.
+  common.js: shared helpers for every page of the ACCT 260 Study Lab.
   Author: Matthew Glass (mglass2), BMIS 235 HTML-4 (Path 2)
   Written by Claude Code (AI) at Matthew's direction.
 */
@@ -66,6 +66,7 @@
 
   // Practice log, saved only in this browser on this device.
   // Counts whether each problem was right on the FIRST try.
+  // Internal storage name. It still says 261 (an early typo) on purpose: renaming it would erase practice already saved.
   var KEY = 'acct261-study-lab-v1';
   U.Store = {
     load: function () {
