@@ -12,23 +12,28 @@
   var U = window.U, Ledger = window.Ledger, m = U.money;
 
   var TYPES = {
-    dit: { side: 'bank', dir: '+', label: 'Deposit in transit', lower: 'deposit in transit',
+    dit: { hint: 'Ask: did the company already record this deposit in its own books? If it did, the bank is the side that\'s behind. When the bank catches up, does its balance go up or down?',
+      side: 'bank', dir: '+', label: 'Deposit in transit', lower: 'deposit in transit',
       text: function (x) { return 'A deposit of ' + m(x) + ' made on the last day of the month doesn\'t appear on the bank statement yet.'; },
       why: 'The company already added this deposit to its books, but the bank hasn\'t processed it yet. The bank balance is missing it, so <strong>add it on the bank side</strong>.' },
-    oc: { side: 'bank', dir: '-', label: 'Outstanding check', lower: 'outstanding check',
+    oc: { hint: 'Ask: did the company already subtract this check when it wrote it? If it did, the bank is the side that\'s behind. When the bank pays the check, does its balance go up or down?',
+      side: 'bank', dir: '-', label: 'Outstanding check', lower: 'outstanding check',
       text: function (x, n) { return 'Check #' + n + ' for ' + m(x) + ' was written and recorded, but it hasn\'t cleared the bank yet.'; },
       why: 'The company already subtracted this check in its books, but the bank hasn\'t paid it yet. <strong>Subtract it on the bank side</strong>.' },
-    nsf: { side: 'book', dir: '-', label: 'NSF check', lower: 'NSF check',
+    nsf: { hint: 'Ask: who just found out about this bounced check, the bank or the company? The bank already took the money back out. Which side still thinks it has this cash?',
+      side: 'book', dir: '-', label: 'NSF check', lower: 'NSF check',
       text: function (x) { return 'A customer\'s ' + m(x) + ' check that the company deposited came back marked NSF (not sufficient funds).'; },
       why: 'The company added this check to Cash when it was deposited, but it bounced, so the money never arrived. The company just found out, so <strong>subtract it on the book side</strong>.',
       entry: function (x) { return [{ acct: 'Accounts Receivable', side: 'Dr', amt: x, dir: '+', why: 'The customer still owes this money.' }, { acct: 'Cash', side: 'Cr', amt: x, dir: '-', why: 'The check bounced, so the cash never arrived.' }]; },
       extraWhy: { 'Bad Debt Expense': 'A bounced check isn\'t a bad debt yet. The customer still owes the money.' } },
-    sc: { side: 'book', dir: '-', label: 'Bank service charge', lower: 'bank service charge',
+    sc: { hint: 'Ask: who already knows about this fee? The bank already took it out. Which side still needs to record it, and does a fee make cash go up or down?',
+      side: 'book', dir: '-', label: 'Bank service charge', lower: 'bank service charge',
       text: function (x) { return 'The bank statement shows a ' + m(x) + ' monthly service charge.'; },
       why: 'The bank already took this fee out. The company learns about it from the statement, so <strong>subtract it on the book side</strong>.',
       entry: function (x) { return [{ acct: 'Bank Service Charge Expense', side: 'Dr', amt: x, dir: '+', why: 'The fee is a cost of doing business.' }, { acct: 'Cash', side: 'Cr', amt: x, dir: '-', why: 'The bank already took the fee.' }]; },
       extraWhy: { 'Accounts Receivable': 'Nobody owes the company for a bank fee. That\'s the NSF check entry, not this one.' } },
-    int: { side: 'book', dir: '+', label: 'Interest earned', lower: 'interest earned',
+    int: { hint: 'Ask: who already knows about this interest? The bank already added it. Which side still needs to record it, and does interest make cash go up or down?',
+      side: 'book', dir: '+', label: 'Interest earned', lower: 'interest earned',
       text: function (x) { return 'The bank statement shows ' + m(x) + ' of interest earned on the account.'; },
       why: 'The bank already added this interest. The company learns about it from the statement, so <strong>add it on the book side</strong>.',
       entry: function (x) { return [{ acct: 'Cash', side: 'Dr', amt: x, dir: '+', why: 'The bank already added the interest.' }, { acct: 'Interest Revenue', side: 'Cr', amt: x, dir: '+', why: 'The company earned it.' }]; } }
@@ -79,9 +84,18 @@
         '<fieldset><legend>Add or subtract?</legend>' +
         '<label><input type="radio" name="' + it.id + '-dir" value="+"> Add</label>' +
         '<label><input type="radio" name="' + it.id + '-dir" value="-"> Subtract</label></fieldset>' +
-        '</div><p class="br-why" hidden></p></li>';
+        '</div><p class="br-hint-row"><button type="button" class="btn ghost small br-hint-btn" aria-expanded="false">Hint</button></p><p class="br-hint hint" hidden>' + t.hint + '</p>' +
+        '<p class="br-why" hidden></p></li>';
     }).join('');
     U.$all('input', els.list).forEach(function (r) { r.addEventListener('change', function () { r.closest('.br-item').classList.remove('ok', 'bad'); drawRecon(); }); });
+    U.$all('.br-hint-btn', els.list).forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var box = U.$('.br-hint', btn.closest('.br-item'));
+        box.hidden = !box.hidden;
+        btn.setAttribute('aria-expanded', String(!box.hidden));
+        btn.textContent = box.hidden ? 'Hint' : 'Hide hint';
+      });
+    });
   }
 
   function drawRecon() {
@@ -192,7 +206,8 @@
     var bookItems = state.items.filter(function (it) { return TYPES[it.type].side === 'book'; });
     els.entries.innerHTML = bookItems.map(function (it) {
       return '<form class="br-entry" id="' + it.id + '-entry" novalidate><h3>' + TYPES[it.type].label + ': ' + m(it.amt) + '</h3><div class="je-host"></div>' +
-        '<div class="actions"><button type="submit" class="btn">Check entry</button><button type="button" class="btn ghost br-entry-show">Show answer</button></div>' +
+        '<div class="actions"><button type="submit" class="btn">Check entry</button><button type="button" class="btn ghost br-entry-hint">Hint (1 of 2)</button><button type="button" class="btn ghost br-entry-show">Show answer</button></div>' +
+        '<div class="hint" aria-live="polite" hidden></div>' +
         '<div class="feedback" role="status" aria-live="polite"></div></form>';
     }).join('');
     var solved = {};
@@ -218,6 +233,22 @@
         if (r.kind === 'good') r.html += '<p>' + (it.type === 'sc' ? 'Your class may call this account Office Expense or Miscellaneous Expense. Use your professor\'s name for it.' : '') + '</p>';
         U.showFeedback(fb, r);
         if (r.kind === 'good') finish();
+      });
+      var hintLevel = 0, hintBtn = U.$('.br-entry-hint', form), hintBox = U.$('.hint', form);
+      hintBtn.addEventListener('click', function () {
+        hintLevel++;
+        if (hintLevel === 1) {
+          hintBox.innerHTML = '<ol class="hint-steps"><li><strong>Which accounts:</strong> ' + U.shuffle(exp.lines.map(function (l) { return l.acct; })).join(' and ') + '.<p><button type="button" class="btn ghost small hint-action">Put these accounts in the form for me</button></p></li></ol>';
+          var fillBtn = U.$('.hint-action', hintBox);
+          fillBtn.addEventListener('click', function () { b.fillAccounts(U.shuffle(exp.lines)); fillBtn.disabled = true; fillBtn.textContent = 'Accounts added. Now pick Debit or Credit for each.'; });
+          hintBtn.textContent = 'Next hint (2 of 2)';
+        } else {
+          var li = document.createElement('li');
+          li.innerHTML = '<strong>Debit or credit?</strong><ul>' + exp.lines.map(function (l) { return '<li>' + l.acct + ' goes <strong>' + (l.dir === '+' ? 'up' : 'down') + '</strong>, so it\'s a <strong>' + (l.side === 'Dr' ? 'debit' : 'credit') + '</strong>. ' + l.why + '</li>'; }).join('') + '</ul>';
+          U.$('ol', hintBox).appendChild(li);
+          hintBtn.disabled = true; hintBtn.textContent = 'No more hints';
+        }
+        hintBox.hidden = false;
       });
       U.$('.br-entry-show', form).addEventListener('click', function () {
         if (first) { first = false; U.Store.record('bankrec', 'entry-' + it.type, false); }

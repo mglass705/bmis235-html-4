@@ -10,13 +10,14 @@
   var U = window.U, IM = window.InvMath, m = U.money;
   var UNITS_PER_SQUARE = 5;
 
-  function dataTable(sc, showSpecific) {
+  // soldFrom (optional): units sold from each batch, shown as an extra column (used by a practice hint).
+  function dataTable(sc, showSpecific, soldFrom) {
     var r0 = IM.compute(sc, 'fifo');
-    var html = '<table class="data-table"><caption class="sr-only">Inventory available for sale</caption><thead><tr><th scope="col">Batch</th><th scope="col">Units</th><th scope="col">Cost per unit</th><th scope="col">Total cost</th></tr></thead><tbody>' +
+    var html = '<div class="table-scroll"><table class="data-table"><caption class="sr-only">Inventory available for sale</caption><thead><tr><th scope="col">Batch</th><th scope="col">Units</th><th scope="col">Cost per unit</th><th scope="col">Total cost</th>' + (soldFrom ? '<th scope="col" class="hint-col">Units sold</th>' : '') + '</tr></thead><tbody>' +
       sc.batches.map(function (b, i) {
-        return '<tr><th scope="row"><span class="swatch b' + i + '" aria-hidden="true"></span>' + b.label + '</th><td>' + b.units + '</td><td>' + m(b.cost) + '</td><td>' + m(b.units * b.cost) + '</td></tr>';
+        return '<tr><th scope="row"><span class="swatch b' + i + '" aria-hidden="true"></span>' + b.label + '</th><td>' + b.units + '</td><td>' + m(b.cost) + '</td><td>' + m(b.units * b.cost) + '</td>' + (soldFrom ? '<td class="hint-col">' + soldFrom[i] + '</td>' : '') + '</tr>';
       }).join('') +
-      '<tr class="total"><th scope="row">Goods available for sale</th><td>' + r0.unitsAvail + '</td><td></td><td>' + m(r0.cga) + '</td></tr></tbody></table>' +
+      '<tr class="total"><th scope="row">Goods available for sale</th><td>' + r0.unitsAvail + '</td><td></td><td>' + m(r0.cga) + '</td>' + (soldFrom ? '<td class="hint-col">' + sc.sold + '</td>' : '') + '</tr></tbody></table></div>' +
       '<p class="sold-line"><strong>Units sold: ' + sc.sold + '</strong> at ' + m(sc.price) + ' each (sales of ' + m(sc.sold * sc.price) + ').</p>';
     if (showSpecific) {
       html += '<p class="sold-line">For specific identification, the units sold were: ' + sc.batches.map(function (b, i) {
@@ -112,7 +113,24 @@
     avg: ['Find the average cost per unit first: total cost of goods available ÷ total units available. Round it to the cent, then multiply by the units sold.'],
     spec: ['Use the exact units listed as sold from each batch, each at that batch\'s cost.']
   };
-  var HINT2 = 'Shortcut for the second box: ending inventory = cost of goods available − cost of goods sold.';
+  // Step-by-step hints (added after classmate testing): each one goes a step further.
+  function practiceHints() {
+    var sc = tryState.sc, method = tryState.method, r = IM.compute(sc, method);
+    var list = [{ title: 'The rule', html: HINTS[method][0] }];
+    if (method === 'avg') {
+      list.push({ title: 'Find the average', html: 'The cost of goods available is ' + m(r.cga) + ' for ' + r.unitsAvail + ' units. Divide to get the average cost per unit, and round it to the cent.' });
+      list.push({ title: 'Set it up', html: 'Cost of goods sold = ' + sc.sold + ' units \u00d7 (average cost) = <strong>?</strong><br>Ending inventory = ' + m(r.cga) + ' \u2212 cost of goods sold = <strong>?</strong>' });
+    } else {
+      list.push({ title: 'Which units are sold', html: 'Look at the new <strong>Units sold</strong> column in the table above: it shows how many units ' + (method === 'spec' ? 'were sold' : IM.NAMES[method] + ' counts as sold') + ' from each batch.',
+        run: function () { tryEls.data.innerHTML = dataTable(sc, method === 'spec', r.soldFrom); } });
+      list.push({ title: 'Set it up', html: 'Cost of goods sold = ' + IM.partsText(r.cogsParts) + ' = <strong>?</strong><br>Ending inventory = ' + m(r.cga) + ' (cost of goods available) \u2212 cost of goods sold = <strong>?</strong>' });
+    }
+    return list;
+  }
+  function hintButtonText() {
+    var n = tryState.hintList.length;
+    return tryState.hints >= n ? 'No more hints' : tryState.hints === 0 ? 'Hint (1 of ' + n + ')' : 'Next hint (' + (tryState.hints + 1) + ' of ' + n + ')';
+  }
 
   function newTry() {
     tryState.sc = IM.make(U.pick(['rising', 'falling']));
@@ -124,6 +142,9 @@
     U.clearFeedback(tryEls.fb);
     tryEls.explain.hidden = true; tryEls.explain.innerHTML = '';
     tryEls.hint.hidden = true; tryEls.hint.innerHTML = '';
+    tryState.hintList = practiceHints();
+    U.$('#try-hint').disabled = false;
+    U.$('#try-hint').textContent = hintButtonText();
   }
 
   function judge(value, want, which, r) {
@@ -182,9 +203,18 @@
     if (right) showTryAnswer();
   });
   U.$('#try-hint').addEventListener('click', function () {
+    var h = tryState.hintList[tryState.hints];
+    if (!h) return;
     tryState.hints++;
-    tryEls.hint.innerHTML = '<strong>Hint:</strong> ' + HINTS[tryState.method][0] + (tryState.hints > 1 ? '<br><strong>Hint 2:</strong> ' + HINT2 : '');
+    var ol = U.$('ol', tryEls.hint);
+    if (!ol) { tryEls.hint.innerHTML = '<p class="hint-head">Step-by-step hints <span class="muted">(each one goes a step further)</span></p><ol class="hint-steps"></ol>'; ol = U.$('ol', tryEls.hint); }
+    var li = document.createElement('li');
+    li.innerHTML = '<strong>' + h.title + ':</strong> ' + h.html;
+    ol.appendChild(li);
+    if (h.run) h.run();
     tryEls.hint.hidden = false;
+    U.$('#try-hint').textContent = hintButtonText();
+    U.$('#try-hint').disabled = tryState.hints >= tryState.hintList.length;
   });
   U.$('#try-show').addEventListener('click', function () {
     record(false);

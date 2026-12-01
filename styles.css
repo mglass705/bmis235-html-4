@@ -230,3 +230,14 @@ input[type="text"], select { font-family: inherit; font-size: 16px; line-height:
   .sq, .bar-fill, .tool-card { transition: none; }
   .tool-card:hover { transform: none; }
 }
+
+/* Step-by-step hints (added after classmate testing) */
+.hint-head { font-weight: 800; margin: 0 0 4px; }
+.hint-steps { margin: 4px 0 0; padding-left: 1.3em; }
+.hint-steps > li { margin: 6px 0; }
+.hint-steps ul { margin: 4px 0; padding-left: 1.2em; }
+.hint-steps p { margin: 6px 0 0; }
+.mc-opt.eliminated { opacity: .5; text-decoration: line-through; cursor: not-allowed; }
+.hint-col { background: #f1f6ff; font-weight: 700; }
+.br-hint-row { margin: 8px 0 0; }
+.br-hint { margin: 6px 0 0; font-size: 15px; }

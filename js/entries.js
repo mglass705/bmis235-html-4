@@ -528,7 +528,98 @@
   if (!els.form) { window.DrillTemplates = T; return; } // loaded by the test page only
 
   var mode = 'mixed', tpl = null, q = null, count = 0, checked = false, done = false, builder = null, lastId = null;
-  var session = { tries: 0, right: 0, ch: { 5: [0, 0], 6: [0, 0], 7: [0, 0], 8: [0, 0] } };
+  var session = { tries: 0, right: 0, hinted: 0, ch: { 5: [0, 0], 6: [0, 0], 7: [0, 0], 8: [0, 0] } };
+
+  /* ---------- Step-by-step hints (added after classmate testing) ----------
+     Chris asked for a more interactive hint option that suggests HOW to do the
+     problem. Each hint goes one step further, so you can stop as soon as you
+     see what to do. Some hints also do part of the setup for you. */
+  var hint = { list: [], level: 0, eliminated: {} };
+
+  function maskAnswers(s) { return s.replace(/<strong>[^<]*<\/strong>/g, '<strong>?</strong>'); }
+
+  function eliminateOne() {
+    var left = q.options.map(function (o, i) { return i; }).filter(function (i) { return !q.options[i].correct && !hint.eliminated[i]; });
+    var i = U.pick(left);
+    hint.eliminated[i] = true;
+    var input = U.$all('input[name="mc"]', els.answer)[i];
+    input.checked = false; input.disabled = true;
+    input.closest('.mc-opt').classList.add('eliminated');
+    return 'Cross off <strong>' + q.options[i].text + '</strong>. ' + q.options[i].why;
+  }
+
+  function buildHints() {
+    var list = [{ title: 'Think about it', html: q.hint }];
+    if (q.type === 'entry' && q.noEntry) {
+      list.push({ title: 'Bank side or book side?', html: 'Did the company already record this in its own books? If yes, it\'s a <strong>bank-side</strong> item: the bank is the one that\'s behind.' });
+      list.push({ title: 'The rule', html: 'Only <strong>book-side</strong> items get a journal entry. If this is a bank-side item, check "No journal entry needed."' });
+    } else if (q.type === 'entry') {
+      var accts = [];
+      q.lines.forEach(function (l) { if (accts.indexOf(l.acct) === -1) accts.push(l.acct); });
+      var twice = accts.length < q.lines.length;
+      list.push({ title: 'Which accounts', html: 'This entry uses ' + accts.length + ' accounts: <strong>' + U.shuffle(accts).map(U.esc).join(', ') + '</strong>.' +
+        (twice ? ' One of them shows up twice, once on each side.' : ''),
+        action: { label: 'Put these accounts in the form for me', done: 'Accounts added. Now pick Debit or Credit for each.', run: function () { builder.fillAccounts(U.shuffle(q.lines)); } } });
+      list.push({ title: 'Debit or credit?', html: '<ul>' + q.lines.map(function (l) {
+        return '<li>' + U.esc(l.acct) + ' goes <strong>' + (l.dir === '+' ? 'up' : 'down') + '</strong>, so it\'s a <strong>' + (l.side === 'Dr' ? 'debit' : 'credit') + '</strong>. ' + l.why + '</li>';
+      }).join('') + '</ul>' });
+      list.push({ title: 'The amounts', html: '<ul>' + q.lines.map(function (l) {
+        return '<li>' + U.esc(l.acct) + ': ' + (l.calc || m(l.amt)) + '</li>';
+      }).join('') + '</ul>' });
+    } else if (q.type === 'calc') {
+      var steps = (q.steps || '').split('<br>');
+      if (steps.length > 1) {
+        list.push({ title: 'First step', html: maskAnswers(steps[0]) });
+        list.push({ title: 'The full setup', html: steps.map(maskAnswers).join('<br>') });
+      } else {
+        list.push({ title: 'The setup', html: maskAnswers(steps[0]) });
+      }
+    } else {
+      var wrongCount = q.options.filter(function (o) { return !o.correct; }).length;
+      for (var k = 0; k < Math.min(2, wrongCount - 1); k++) list.push({ title: 'Narrow it down', html: eliminateOne });
+    }
+    return list;
+  }
+
+  function hintLabel() {
+    var n = hint.list.length;
+    if (hint.level >= n) return 'No more hints';
+    return hint.level === 0 ? 'Hint (1 of ' + n + ')' : 'Next hint (' + (hint.level + 1) + ' of ' + n + ')';
+  }
+
+  function resetHints() {
+    hint = { list: [], level: 0, eliminated: {} };
+    hint.list = buildHints();
+    els.hint.hidden = true; els.hint.innerHTML = '';
+    els.hintBtn.disabled = false;
+    els.hintBtn.textContent = hintLabel();
+  }
+
+  function nextHint() {
+    var h = hint.list[hint.level];
+    if (!h) return;
+    if (hint.level === 0 && !done) session.hinted++;
+    hint.level++;
+    var ol = U.$('ol', els.hint);
+    if (!ol) { els.hint.innerHTML = '<p class="hint-head">Step-by-step hints <span class="muted">(each one goes a step further)</span></p><ol class="hint-steps"></ol>'; ol = U.$('ol', els.hint); }
+    var li = document.createElement('li');
+    li.innerHTML = '<strong>' + h.title + (/\?$/.test(h.title) ? '' : ':') + '</strong> ' + (typeof h.html === 'function' ? h.html() : h.html);
+    if (h.action) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'btn ghost small hint-action'; b.textContent = h.action.label;
+      b.addEventListener('click', function () {
+        h.action.run();
+        b.disabled = true; b.textContent = h.action.done;
+        var first = U.$('#je-host .je-dr'); if (first) first.focus();
+      });
+      var p = document.createElement('p'); p.appendChild(b); li.appendChild(p);
+    }
+    ol.appendChild(li);
+    els.hint.hidden = false;
+    els.hintBtn.textContent = hintLabel();
+    els.hintBtn.disabled = hint.level >= hint.list.length;
+    renderScore();
+  }
 
   function choose() {
     var pool = T;
@@ -561,7 +652,6 @@
     els.chip.textContent = chapterVisible() ? CH_NAMES[tpl.ch] : 'Chapter hidden until you answer';
     els.chip.classList.toggle('chip-hidden', !chapterVisible());
     els.prompt.innerHTML = q.prompt;
-    els.hint.hidden = true; els.hint.innerHTML = '';
     els.explain.hidden = true; els.explain.innerHTML = '';
     U.clearFeedback(els.fb);
     builder = null;
@@ -577,6 +667,7 @@
         return '<label class="mc-opt"><input type="radio" name="mc" value="' + i + '"> <span>' + o.text + '</span></label>';
       }).join('') + '</fieldset>';
     }
+    resetHints();
   }
 
   function reveal() {
@@ -603,7 +694,8 @@
   function renderScore() {
     if (!session.tries) { els.score.textContent = 'Your first-try score for this session will show up here.'; return; }
     var pct = Math.round(session.right / session.tries * 100);
-    els.score.innerHTML = '<strong>This session:</strong> ' + session.right + ' of ' + session.tries + ' right on the first try (' + pct + '%). ' +
+    els.score.innerHTML = '<strong>This session:</strong> ' + session.right + ' of ' + session.tries + ' right on the first try (' + pct + '%)' +
+      (session.hinted ? ', hints used on ' + session.hinted : '') + '. ' +
       [5, 6, 7, 8].filter(function (c) { return session.ch[c][0]; }).map(function (c) { return 'Ch ' + c + ': ' + session.ch[c][1] + '/' + session.ch[c][0]; }).join(' · ');
   }
 
@@ -634,10 +726,7 @@
     if (r.kind === 'good') reveal();
   });
 
-  els.hintBtn.addEventListener('click', function () {
-    els.hint.innerHTML = '<strong>Hint:</strong> ' + q.hint;
-    els.hint.hidden = false;
-  });
+  els.hintBtn.addEventListener('click', nextHint);
 
   els.showBtn.addEventListener('click', function () {
     recordFirst(false);

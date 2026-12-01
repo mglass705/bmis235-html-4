@@ -148,6 +148,14 @@
         }
         totals();
       },
+      // Hint helper: put the right accounts in the form, but leave the
+      // debit/credit columns and amounts for the student to fill in.
+      fillAccounts: function (lines) {
+        rowsEl.innerHTML = '';
+        if (noneBox) { noneBox.checked = false; setDisabled(false); }
+        lines.forEach(function (l) { addRow({ acct: l.acct }); });
+        totals();
+      },
       mark: function (user, okKeys) {
         user.lines.forEach(function (l) {
           var good = okKeys[l.acct + '|' + l.side];
